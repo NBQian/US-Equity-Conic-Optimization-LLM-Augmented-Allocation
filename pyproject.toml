@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pfopt"
+version = "1.0.0"
+description = "LLM-augmented Black-Litterman portfolio optimization with robust SOCP and CVaR extensions"
+readme = "README.md"
+authors = [{ name = "Boqian (David) Niu" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["portfolio-optimization", "black-litterman", "cvxpy", "convex-optimization", "quantitative-finance"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "cvxpy>=1.5",
+    "clarabel>=0.9",
+    "matplotlib>=3.8",
+    "pyarrow>=14.0",
+]
+
+[project.optional-dependencies]
+data = ["yfinance>=0.2.40", "pandas-datareader>=0.10"]
+notebook = ["jupyter", "ipykernel", "seaborn>=0.13"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "slow: exercises a full backtest loop (deselect with '-m \"not slow\"')",
+    "network: requires live market data",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+# Notebooks legitimately import mid-file and re-bind names across cells.
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+# Financial notation is standard in this domain: N803/N806 would reject `V`, `P`,
+# `Q`, `R_win` -- the symbols used in every paper the implementation cites.
+ignore = ["N803", "N806"]
+
+[tool.ruff.lint.per-file-ignores]
+# Scripts prepend to sys.path before importing the package, so imports cannot
+# all sit at the top of the file.
+"scripts/*.py" = ["E402"]

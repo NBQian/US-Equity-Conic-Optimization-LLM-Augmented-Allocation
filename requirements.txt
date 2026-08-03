@@ -1,0 +1,22 @@
+# Runtime + data + notebook dependencies.
+# For library-only use, `pip install -e .` installs the core subset.
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+cvxpy>=1.5
+clarabel>=0.9
+matplotlib>=3.8
+seaborn>=0.13
+pyarrow>=14.0
+
+# Market data
+yfinance>=0.2.40
+pandas-datareader>=0.10
+
+# Notebook
+jupyter
+ipykernel
+
+# Development
+pytest>=7.4
+ruff>=0.5
